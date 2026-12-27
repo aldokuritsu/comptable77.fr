@@ -1,0 +1,5 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^m/s\.js$ /m/relay.php?r=script [L,QSA]
+  RewriteRule ^m/api/send/?$ /m/relay.php?r=send [L,QSA]
+</IfModule>

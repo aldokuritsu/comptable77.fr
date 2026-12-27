@@ -78,19 +78,23 @@ indépendante, jamais un cabinet d'expertise comptable.** Le balisage
 
 ## Mesure d'audience
 
-Le site n'utilise aucun cookie. La mesure d'audience passe par
-[Umami](https://umami.is/), sans cookie ni identifiant publicitaire, sur
-l'instance `umami.doknets.fr`.
+Le site n'utilise aucun cookie. La mesure d'audience passe par une solution
+sans cookie ni identifiant publicitaire, à finalité uniquement statistique.
 
-Le script est **actif par défaut** : l'URL et l'identifiant de site, qui sont des
-valeurs publiques, sont inscrits dans `src/layouts/BaseLayout.astro`. Trois
+Le script est **actif par défaut** et chargé depuis le chemin local `/m/s.js`
+(`data-host-url="/m"`). En production, `public/m/relay.php` (réécritures
+`public/.htaccess`) relaie le script et `/m/api/send` vers l'instance de
+collecte, en transmettant l'IP du visiteur, le User-Agent et Accept-Language.
+En local, `astro dev` et `astro preview` utilisent le proxy Vite défini dans
+`astro.config.mjs`.
+
+L'identifiant de site est inscrit dans `src/layouts/BaseLayout.astro`. Deux
 variables d'environnement permettent de s'en écarter (voir `.env.example`) :
 
 | Variable | Effet |
 | --- | --- |
-| `PUBLIC_UMAMI_SRC` | pointe une autre instance Umami |
-| `PUBLIC_UMAMI_WEBSITE_ID` | change l'identifiant de site |
-| `PUBLIC_UMAMI_DISABLED=1` | coupe le suivi (préproduction, tests) |
+| `PUBLIC_METRICS_WEBSITE_ID` | change l'identifiant de site |
+| `PUBLIC_METRICS_DISABLED=1` | coupe le suivi (préproduction, tests) |
 
 Ce dispositif est décrit au lecteur dans la [politique de
 confidentialité](https://comptable77.fr/privacy-policy/).
