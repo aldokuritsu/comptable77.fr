@@ -82,11 +82,11 @@ Le site n'utilise aucun cookie. La mesure d'audience passe par une solution
 sans cookie ni identifiant publicitaire, à finalité uniquement statistique.
 
 Le script est **actif par défaut** et chargé depuis le chemin local `/m/s.js`
-(`data-host-url="/m"`). En production, `public/m/relay.php` (réécritures
-`public/.htaccess`) relaie le script et `/m/api/send` vers l'instance de
-collecte, en transmettant l'IP du visiteur, le User-Agent et Accept-Language.
-En local, `astro dev` et `astro preview` utilisent le proxy Vite défini dans
-`astro.config.mjs`.
+(`data-host-url="/m"`). En production, la Function Netlify
+`netlify/functions/metrics.mts` relaie le script et `/m/api/send` vers
+l'instance de collecte, en transmettant l'IP du visiteur, le User-Agent et
+Accept-Language. En local, `astro dev` et `astro preview` utilisent le proxy
+Vite défini dans `astro.config.mjs`.
 
 L'identifiant de site est inscrit dans `src/layouts/BaseLayout.astro`. Deux
 variables d'environnement permettent de s'en écarter (voir `.env.example`) :
